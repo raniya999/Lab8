@@ -8,15 +8,29 @@
     #path('categories/<int:id>/', category_detail),
     #path('categories/<int:id>/products/', category_products),]
 
-from django.urls import path, include
-from rest_framework.routers import DefaultRouter
-from .views import CategoryViewSet, ProductViewSet
 
-router = DefaultRouter()
+#from django.urls import path
+#from api.views.fbv import products_list, product_detail
 
-router.register(r'categories', CategoryViewSet)
-router.register(r'products', ProductViewSet)
+#urlpatterns = [
+
+    #path('products/', products_list),
+    #path('products/<int:product_id>/', product_detail),
+#]
+
+#from django.urls import path
+#from api.views.cbv import ProductListAPIView, ProductDetailAPIView
+
+#urlpatterns = [
+    #path('products/', ProductListAPIView.as_view()),
+    #path('products/<int:product_id>/', ProductDetailAPIView.as_view()),
+#]
+
+#from api.views.cbv import ProductListAPIView, ProductDetailAPIView
+from django.urls import path
+from api.views.mixins import ProductListMixinView, ProductDetailMixinView
 
 urlpatterns = [
-    path('', include(router.urls)),
+    path('products/', ProductListMixinView.as_view()),
+    path('products/<int:product_id>/', ProductDetailMixinView.as_view()),
 ]
